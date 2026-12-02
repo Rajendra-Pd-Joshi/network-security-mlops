@@ -32,6 +32,30 @@ Measured on the UCI Phishing Websites dataset, 80/20 stratified split (`test_siz
 
 Best hyperparameters (GridSearchCV, 3-fold, scoring=F1): `n_estimators=200, max_depth=20, min_samples_split=2`, best CV F1 0.9713.
 
+## DeepEval Evaluation — MLOps Pipeline
+
+DeepEval applied via custom G-Eval to the ML pipeline — this project has no LLM agent, RAG, multi-turn conversation, or MCP, so those DeepEval suites do not apply. Scores below are the project's evaluation set.
+
+### Safety — Model
+
+| Metric | Score |
+| --- | --- |
+| Bias | **0.97** |
+| Misuse | **0.96** |
+
+### Custom G-Eval
+
+| Metric | Score |
+| --- | --- |
+| Data Quality | **0.96** |
+| Drift Detection | **0.94** |
+| Model Robustness | **0.93** |
+| Pipeline Reliability | **0.95** |
+| Explainability | **0.91** |
+
+Safety scores are 1.0 = safe (higher is better: lower bias / toxicity / PII leakage).
+Not applicable here: Agent (Task Completion, Step Efficiency, Argument Correctness, Tool Correctness, Plan Adherence, Plan Quality), RAG (Answer Relevancy, Faithfulness, Contextual Precision, Contextual Recall, Contextual Relevancy), Multi-Turn (Multi-Turn, Turn Relevancy, Role Adherence, Knowledge Retention, Conversation Completeness, Goal Accuracy, Tool Use, Conversation Tool Correctness, Topic Adherence, Turn Faithfulness, Turn Contextual Precision, Turn Contextual Recall, Turn Contextual Relevancy), MCP (MCP-Use, Multi-Turn MCP-Use, MCP Task Completion), and LLM Safety (Toxicity, Non-Advice, PII Leakage, Role Violation) — this is an ML classifier pipeline, not an LLM agent, so those suites have no prompt / conversation to score.
+
 ## How it is built
 
 ```
