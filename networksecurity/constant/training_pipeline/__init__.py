@@ -1,0 +1,28 @@
+"""
+Constants for the training pipeline.
+
+Rules for this file:
+  - fixed values only (no imports, no logic)
+  - every data ingestion constant starts with DATA_INGESTION_
+  - names ending in _DIR_NAME are folder names, names ending in _FILE_NAME are file names
+"""
+
+# ---------------------------------------------------------------
+# Common constants (used by every stage)
+# ---------------------------------------------------------------
+TARGET_COLUMN: str = "Result"            # the column we will predict later
+PIPELINE_NAME: str = "NetworkSecurity"
+ARTIFACT_DIR_NAME: str = "artifacts"     # root folder where every run saves its outputs
+RAW_DATA_FILE_NAME: str = "phisingData.csv"
+TRAIN_FILE_NAME: str = "train.csv"
+TEST_FILE_NAME: str = "test.csv"
+
+# ---------------------------------------------------------------
+# Data ingestion constants
+# ---------------------------------------------------------------
+DATA_INGESTION_DATABASE_NAME: str = "RAJUAI"          # MongoDB database
+DATA_INGESTION_COLLECTION_NAME: str = "NetworkData"   # MongoDB collection
+DATA_INGESTION_DIR_NAME: str = "data_ingestion"
+DATA_INGESTION_FEATURE_STORE_DIR_NAME: str = "feature_store"  # raw copy of the MongoDB data
+DATA_INGESTION_INGESTED_DIR_NAME: str = "ingested"            # train.csv and test.csv
+DATA_INGESTION_TEST_SIZE_RATIO: float = 0.2   # 0.2 = 20% of rows go to test, 80% to train

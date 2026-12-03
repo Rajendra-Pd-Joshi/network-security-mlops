@@ -1,9 +1,5 @@
-import sys
-from networksecurity.exception.exception import NetworkSecurityException
-from networksecurity.logging.logger import logging
+from networksecurity.entity.config_entity import TrainingPipelineConfig, DataIngestionConfig
 
-try:
-    logging.info("Entered the try block")
-    a = 1 / 0
-except Exception as e:
-    raise NetworkSecurityException(e, sys)
+pipeline_config = TrainingPipelineConfig()
+ingestion_config = DataIngestionConfig(pipeline_config)
+print(ingestion_config.__dict__)

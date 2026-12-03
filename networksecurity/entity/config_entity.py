@@ -1,0 +1,75 @@
+"""
+Config classes. They only build names and paths, they do not create folders
+or read data. The components create the folders later when they run.
+
+Folder tree created by one pipeline run:
+
+artifacts/
+└── 12_03_2026_14_30_05/                  <- one folder per run (timestamp)
+    └── data_ingestion/
+        ├── feature_store/
+        │   └── phisingData.csv           <- raw data exported from MongoDB
+        └── ingested/
+            ├── train.csv                 <- 80% of the rows
+            └── test.csv                  <- 20% of the rows
+"""
+
+import os
+from datetime import datetime
+
+from networksecurity.constant import training_pipeline
+
+
+class TrainingPipelineConfig:
+    """Creates the run folder name. Every stage saves its output inside it."""
+
+    def __init__(self, timestamp=None):
+        # take the time when the object is created, not when the file is imported
+        if timestamp is None:
+            timestamp = datetime.now()
+
+        self.timestamp: str = timestamp.strftime("%m_%d_%Y_%H_%M_%S")
+        self.pipeline_name: str = training_pipeline.PIPELINE_NAME
+        self.artifact_root_dir: str = training_pipeline.ARTIFACT_DIR_NAME
+
+        # artifacts/12_03_2026_14_30_05
+        self.artifact_dir: str = os.path.join(self.artifact_root_dir, self.timestamp)
+
+
+class DataIngestionConfig:
+    """Folders, file paths and settings for the data ingestion stage."""
+
+    def __init__(self, training_pipeline_config: TrainingPipelineConfig):
+        # artifacts/<timestamp>/data_ingestion
+        self.data_ingestion_dir: str = os.path.join(
+            training_pipeline_config.artifact_dir,
+            training_pipeline.DATA_INGESTION_DIR_NAME,
+        )
+
+        # artifacts/<timestamp>/data_ingestion/feature_store
+        self.feature_store_dir: str = os.path.join(
+            self.data_ingestion_dir,
+            training_pipeline.DATA_INGESTION_FEATURE_STORE_DIR_NAME,
+        )
+
+        # artifacts/<timestamp>/data_ingestion/ingested
+        self.ingested_dir: str = os.path.join(
+            self.data_ingestion_dir,
+            training_pipeline.DATA_INGESTION_INGESTED_DIR_NAME,
+        )
+
+        # full file paths
+        self.feature_store_file_path: str = os.path.join(
+            self.feature_store_dir, training_pipeline.RAW_DATA_FILE_NAME
+        )
+        self.training_file_path: str = os.path.join(
+            self.ingested_dir, training_pipeline.TRAIN_FILE_NAME
+        )
+        self.testing_file_path: str = os.path.join(
+            self.ingested_dir, training_pipeline.TEST_FILE_NAME
+        )
+
+        # settings
+        self.test_size_ratio: float = training_pipeline.DATA_INGESTION_TEST_SIZE_RATIO
+        self.database_name: str = training_pipeline.DATA_INGESTION_DATABASE_NAME
+        self.collection_name: str = training_pipeline.DATA_INGESTION_COLLECTION_NAME
