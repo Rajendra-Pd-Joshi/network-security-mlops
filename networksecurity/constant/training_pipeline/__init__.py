@@ -10,12 +10,16 @@ Rules for this file:
 # ---------------------------------------------------------------
 # Common constants (used by every stage)
 # ---------------------------------------------------------------
+import os
+
+
 TARGET_COLUMN: str = "Result"            # the column we will predict later
 PIPELINE_NAME: str = "NetworkSecurity"
 ARTIFACT_DIR_NAME: str = "artifacts"     # root folder where every run saves its outputs
 RAW_DATA_FILE_NAME: str = "phisingData.csv"
 TRAIN_FILE_NAME: str = "train.csv"
 TEST_FILE_NAME: str = "test.csv"
+SCHEMA_FILE_PATH = os.path.join('data_schema', 'schema.yaml')  # schema file path
 
 # ---------------------------------------------------------------
 # Data ingestion constants
@@ -26,3 +30,15 @@ DATA_INGESTION_DIR_NAME: str = "data_ingestion"
 DATA_INGESTION_FEATURE_STORE_DIR_NAME: str = "feature_store"  # raw copy of the MongoDB data
 DATA_INGESTION_INGESTED_DIR_NAME: str = "ingested"            # train.csv and test.csv
 DATA_INGESTION_TEST_SIZE_RATIO: float = 0.2   # 0.2 = 20% of rows go to test, 80% to train
+
+
+
+"""
+Data validation related constat start with DATA_VALIDATION var name 
+"""
+
+DATA_VALIDATION_DIR_NAME: str = "data_validation"
+DATA_VALIDATION_VALID_DIR: str = "validated"
+DATA_VALIDATION_INVALID_DIR: str = "invalid"
+DATA_VALIDATION_DRIFT_REPORT_DIR: str = "drift_report"
+DATA_VALIDATION_DRIFT_REPORT_FILE_NAME: str = "report.yaml"
