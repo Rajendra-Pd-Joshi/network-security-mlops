@@ -93,6 +93,22 @@ class DataValidationConfig:
             self.data_validation_dir, training_pipeline.DATA_VALIDATION_INVALID_DIR
         )
 
+        # artifacts/<timestamp>/data_validation/validated/train.csv and test.csv
+        self.valid_train_file_path: str = os.path.join(
+            self.validated_dir, training_pipeline.TRAIN_FILE_NAME
+        )
+        self.valid_test_file_path: str = os.path.join(
+            self.validated_dir, training_pipeline.TEST_FILE_NAME
+        )
+
+        # artifacts/<timestamp>/data_validation/invalid/train.csv and test.csv
+        self.invalid_train_file_path: str = os.path.join(
+            self.invalid_dir, training_pipeline.TRAIN_FILE_NAME
+        )
+        self.invalid_test_file_path: str = os.path.join(
+            self.invalid_dir, training_pipeline.TEST_FILE_NAME
+        )
+
         # artifacts/<timestamp>/data_validation/drift_report
         self.drift_report_dir: str = os.path.join(
             self.data_validation_dir, training_pipeline.DATA_VALIDATION_DRIFT_REPORT_DIR

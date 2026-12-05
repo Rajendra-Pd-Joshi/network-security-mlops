@@ -1,15 +1,39 @@
 import sys
+
 from networksecurity.components.data_ingestion import DataIngestion
-from networksecurity.entity.config_entity import DataIngestionConfig, TrainingPipelineConfig
+from networksecurity.components.data_validation import DataValidation
+from networksecurity.entity.config_entity import (
+    DataIngestionConfig,
+    DataValidationConfig,
+    TrainingPipelineConfig,
+)
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
 
-try:
-    training_pipeline_config = TrainingPipelineConfig()
-    data_ingestion_config = DataIngestionConfig(training_pipeline_config)
-    data_ingestion = DataIngestion(data_ingestion_config)
-    logging.info("Initiating the data ingestion")
-    artifact = data_ingestion.initiate_data_ingestion()
-    print(artifact)
-except Exception as e:
-    raise NetworkSecurityException(e, sys)
+if __name__ == "__main__":
+    try:
+        # one pipeline config, shared by all stages (one run folder)
+        training_pipeline_config = TrainingPipelineConfig()
+
+        # ---------- Stage 1: data ingestion ----------
+        data_ingestion_config = DataIngestionConfig(training_pipeline_config)
+        data_ingestion = DataIngestion(data_ingestion_config)
+        logging.info("Initiating the data ingestion")
+        data_ingestion_artifact = data_ingestion.initiate_data_ingestion()
+        logging.info("Data ingestion completed")
+        print(data_ingestion_artifact)
+
+        # ---------- Stage 2: data validation ----------
+        data_validation_config = DataValidationConfig(training_pipeline_config)
+        data_validation = DataValidation(data_validation_config, data_ingestion_artifact)
+        logging.info("Initiating the data validation")
+        data_validation_artifact = data_validation.initiate_data_validation()
+        logging.info("Data validation completed")
+        print(data_validation_artifact)
+
+        # stop the pipeline if validation failed (the "Validation Error" box in the diagram)
+        if not data_validation_artifact.validation_status:
+            raise Exception("Data validation failed, check the invalid folder and the logs")
+
+    except Exception as e:
+        raise NetworkSecurityException(e, sys)
