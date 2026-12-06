@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "certifi>=2026.11.20",
     "dill>=0.4.1",
+    "imbalanced-learn>=0.14.2",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
     "pymongo>=4.20.2",

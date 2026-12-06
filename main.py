@@ -1,9 +1,11 @@
 import sys
 
 from networksecurity.components.data_ingestion import DataIngestion
+from networksecurity.components.data_transformation import DataTransformation
 from networksecurity.components.data_validation import DataValidation
 from networksecurity.entity.config_entity import (
     DataIngestionConfig,
+    DataTransformationConfig,
     DataValidationConfig,
     TrainingPipelineConfig,
 )
@@ -31,9 +33,17 @@ if __name__ == "__main__":
         logging.info("Data validation completed")
         print(data_validation_artifact)
 
-        # stop the pipeline if validation failed (the "Validation Error" box in the diagram)
+        # stop the pipeline if validation failed
         if not data_validation_artifact.validation_status:
             raise Exception("Data validation failed, check the invalid folder and the logs")
+
+        # ---------- Stage 3: data transformation ----------
+        data_transformation_config = DataTransformationConfig(training_pipeline_config)
+        data_transformation = DataTransformation(data_validation_artifact, data_transformation_config)
+        logging.info("Initiating the data transformation")
+        data_transformation_artifact = data_transformation.initiate_data_transformation()
+        logging.info("Data transformation completed")
+        print(data_transformation_artifact)
 
     except Exception as e:
         raise NetworkSecurityException(e, sys)

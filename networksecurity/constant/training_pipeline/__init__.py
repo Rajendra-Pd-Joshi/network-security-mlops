@@ -42,3 +42,26 @@ DATA_VALIDATION_VALID_DIR: str = "validated"
 DATA_VALIDATION_INVALID_DIR: str = "invalid"
 DATA_VALIDATION_DRIFT_REPORT_DIR: str = "drift_report"
 DATA_VALIDATION_DRIFT_REPORT_FILE_NAME: str = "report.yaml"
+
+
+"""
+Data transformation related constants start with DATA_TRANSFORMATION_
+"""
+
+DATA_TRANSFORMATION_DIR_NAME: str = "data_transformation"
+DATA_TRANSFORMATION_TRANSFORMED_DATA_DIR_NAME: str = "transformed"            # holds train.npy and test.npy
+DATA_TRANSFORMATION_TRANSFORMED_OBJECT_DIR_NAME: str = "transformed_object"   # holds preprocessing.pkl
+
+PREPROCESSING_OBJECT_FILE_NAME: str = "preprocessing.pkl"
+TRANSFORMED_TRAIN_FILE_NAME: str = "train.npy"
+TRANSFORMED_TEST_FILE_NAME: str = "test.npy"
+
+# target value mapping: the target column holds -1 and 1, the model needs 0 and 1
+DATA_TRANSFORMATION_TARGET_VALUE_MAP: dict = {-1: 0}
+
+# parameters for the KNN imputer (fills missing values using the 3 nearest rows)
+DATA_TRANSFORMATION_IMPUTER_PARAMS: dict = {
+    "missing_values": float("nan"),
+    "n_neighbors": 3,
+    "weights": "uniform",
+}

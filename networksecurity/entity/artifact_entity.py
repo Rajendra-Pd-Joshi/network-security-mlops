@@ -23,3 +23,10 @@ class DataValidationArtifact:
     invalid_train_file_path: Optional[str]
     invalid_test_file_path: Optional[str]
     drift_report_file_path: Optional[str]
+
+
+@dataclass
+class DataTransformationArtifact:
+    transformed_object_file_path: str   # preprocessing.pkl
+    transformed_train_file_path: str    # train.npy
+    transformed_test_file_path: str     # test.npy
