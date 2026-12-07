@@ -3,14 +3,16 @@ name: workflow
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "README.md"
   pull_request:
     branches: [main]
-  paths-ignore:
-    - 'README.md'
+    paths-ignore:
+      - "README.md"
 
 jobs:
   integration:
-    name : Continuous Integration
+    name: Continuous Integration
     runs-on: ubuntu-latest
 
     steps:
