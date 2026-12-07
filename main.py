@@ -12,6 +12,9 @@ from networksecurity.entity.config_entity import (
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
 
+from networksecurity.components.model_trainer import ModelTrainer
+from networksecurity.entity.config_entity import ModelTrainerConfig
+
 if __name__ == "__main__":
     try:
         # one pipeline config, shared by all stages (one run folder)
@@ -44,6 +47,14 @@ if __name__ == "__main__":
         data_transformation_artifact = data_transformation.initiate_data_transformation()
         logging.info("Data transformation completed")
         print(data_transformation_artifact)
+
+        # ---------- Stage 4: model trainer ----------
+        model_trainer_config = ModelTrainerConfig(training_pipeline_config)
+        model_trainer = ModelTrainer(model_trainer_config, data_transformation_artifact)
+        logging.info("Initiating the model trainer")
+        model_trainer_artifact = model_trainer.initiate_model_trainer()
+        logging.info("Model trainer completed")
+        print(model_trainer_artifact)
 
     except Exception as e:
         raise NetworkSecurityException(e, sys)

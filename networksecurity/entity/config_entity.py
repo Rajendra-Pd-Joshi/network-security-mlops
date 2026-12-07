@@ -152,3 +152,32 @@ class DataTransformationConfig:
         self.transformed_object_file_path: str = os.path.join(
             self.transformed_object_dir, training_pipeline.PREPROCESSING_OBJECT_FILE_NAME
         )
+
+
+class ModelTrainerConfig:
+    """Folders, file paths and quality limits for the model trainer stage."""
+
+    def __init__(self, training_pipeline_config: TrainingPipelineConfig):
+        # artifacts/<timestamp>/model_trainer
+        self.model_trainer_dir: str = os.path.join(
+            training_pipeline_config.artifact_dir,
+            training_pipeline.MODEL_TRAINER_DIR_NAME,
+        )
+
+        # .../model_trainer/trained_model
+        self.trained_model_dir: str = os.path.join(
+            self.model_trainer_dir,
+            training_pipeline.MODEL_TRAINER_TRAINED_MODEL_DIR_NAME,
+        )
+
+        # .../model_trainer/trained_model/model.pkl
+        self.trained_model_file_path: str = os.path.join(
+            self.trained_model_dir,
+            training_pipeline.MODEL_TRAINER_TRAINED_MODEL_FILE_NAME,
+        )
+
+        # quality limits
+        self.expected_score: float = training_pipeline.MODEL_TRAINER_EXPECTED_SCORE
+        self.overfitting_underfitting_threshold: float = (
+            training_pipeline.MODEL_TRAINER_OVERFITTING_UNDERFITTING_THRESHOLD
+        )

@@ -65,3 +65,17 @@ DATA_TRANSFORMATION_IMPUTER_PARAMS: dict = {
     "n_neighbors": 3,
     "weights": "uniform",
 }
+
+
+"""
+Model trainer related constants start with MODEL_TRAINER_
+"""
+
+MODEL_TRAINER_DIR_NAME: str = "model_trainer"
+MODEL_TRAINER_TRAINED_MODEL_DIR_NAME: str = "trained_model"
+MODEL_TRAINER_TRAINED_MODEL_FILE_NAME: str = "model.pkl"
+MODEL_TRAINER_EXPECTED_SCORE: float = 0.6                          # minimum test F1 we accept
+MODEL_TRAINER_OVERFITTING_UNDERFITTING_THRESHOLD: float = 0.05     # max gap between train and test F1
+
+# the best model is also copied here (outside artifacts) for the prediction app
+FINAL_MODEL_DIR_NAME: str = "final_model"

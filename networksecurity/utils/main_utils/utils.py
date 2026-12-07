@@ -6,7 +6,8 @@ import numpy as np
 import yaml
 
 from networksecurity.exception.exception import NetworkSecurityException
-
+from sklearn.model_selection import GridSearchCV
+from networksecurity.logging.logger import logging
 
 def read_yaml_file(file_path: str) -> dict:
     """Read a YAML file and return its content as a dictionary"""
@@ -69,5 +70,29 @@ def load_object(file_path: str) -> object:
             raise Exception(f"The file {file_path} does not exist")
         with open(file_path, "rb") as file_obj:
             return pickle.load(file_obj)
+    except Exception as e:
+        raise NetworkSecurityException(e, sys)
+
+
+
+def evaluate_models(X_train, y_train, models: dict, params: dict):
+    """Tune every model with grid search.
+    Returns two dictionaries: the cross-validated F1 score of each model, and each tuned model."""
+    try:
+        report = {}
+        fitted_models = {}
+
+        for model_name, model in models.items():
+            grid_search = GridSearchCV(model, params[model_name], cv=3, scoring="f1")
+            grid_search.fit(X_train, y_train)
+
+            report[model_name] = grid_search.best_score_
+            fitted_models[model_name] = grid_search.best_estimator_
+            logging.info(
+                f"{model_name}: cross-validated F1 = {grid_search.best_score_:.4f}, "
+                f"best params = {grid_search.best_params_}"
+            )
+
+        return report, fitted_models
     except Exception as e:
         raise NetworkSecurityException(e, sys)
