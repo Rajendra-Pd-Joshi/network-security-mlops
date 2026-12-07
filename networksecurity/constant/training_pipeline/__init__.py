@@ -79,3 +79,19 @@ MODEL_TRAINER_OVERFITTING_UNDERFITTING_THRESHOLD: float = 0.05     # max gap bet
 
 # the best model is also copied here (outside artifacts) for the prediction app
 FINAL_MODEL_DIR_NAME: str = "final_model"
+
+
+
+# MLflow experiment tracking
+MLFLOW_TRACKING_URI: str = "sqlite:///mlflow.db"   # local database file in the project root
+MLFLOW_EXPERIMENT_NAME: str = "NetworkSecurity"
+
+
+
+"""
+AWS S3 related constants
+"""
+TRAINING_BUCKET_NAME: str = "networksecurity-pipeline"     # the bucket you created above
+S3_ARTIFACTS_PREFIX: str = "artifacts"
+S3_FINAL_MODEL_PREFIX: str = "final_model"
+ENABLE_S3_SYNC: bool = True                        # set to False to run the pipeline without AWS

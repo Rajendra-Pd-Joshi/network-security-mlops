@@ -1,5 +1,6 @@
 import os
 import sys
+import mlflow
 
 from sklearn.ensemble import (
     AdaBoostClassifier,
@@ -28,6 +29,15 @@ from networksecurity.utils.ml_utils.metric.classification_metric import get_clas
 from networksecurity.utils.ml_utils.model.estimator import NetworkModel
 
 
+import mlflow
+import mlflow.sklearn
+
+from networksecurity.constant.training_pipeline import (
+    FINAL_MODEL_DIR_NAME,
+    MLFLOW_EXPERIMENT_NAME,
+    MLFLOW_TRACKING_URI,
+)
+
 class ModelTrainer:
     def __init__(
         self,
@@ -40,6 +50,38 @@ class ModelTrainer:
             self.data_transformation_artifact = data_transformation_artifact
         except Exception as e:
             raise NetworkSecurityException(e, sys)
+
+    def track_experiment(self, best_model_name, best_model, model_report, train_metric, test_metric):
+        """Log the best model, its settings and all scores to MLflow. A tracking problem only logs a warning, so it never stops the pipeline."""
+        try:
+            mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+            mlflow.set_experiment(MLFLOW_EXPERIMENT_NAME)
+
+            with mlflow.start_run(run_name=best_model_name):
+                # which model won and with what settings
+                mlflow.log_param("best_model_name", best_model_name)
+                mlflow.log_params(best_model.get_params())
+
+                # cross-validated F1 of every model we tried
+                for model_name, score in model_report.items():
+                    mlflow.log_metric(f"cv_f1_{model_name.replace(' ', '_')}", score)
+
+                # metrics of the best model on train and test
+                mlflow.log_metric("train_f1_score", train_metric.f1_score)
+                mlflow.log_metric("train_precision", train_metric.precision_score)
+                mlflow.log_metric("train_recall", train_metric.recall_score)
+                mlflow.log_metric("test_f1_score", test_metric.f1_score)
+                mlflow.log_metric("test_precision", test_metric.precision_score)
+                mlflow.log_metric("test_recall", test_metric.recall_score)
+
+                # the trained model itself
+                mlflow.sklearn.log_model(best_model, name="model")
+
+            logging.info("Logged the run to MLflow")
+        except Exception as e:
+            logging.warning(f"MLflow tracking failed, continuing without it: {e}")
+
+        
 
     def train_model(self, X_train, y_train, X_test, y_test) -> ModelTrainerArtifact:
         try:
@@ -83,6 +125,9 @@ class ModelTrainer:
 
             logging.info(f"Train metrics: {train_metric}")
             logging.info(f"Test metrics: {test_metric}")
+
+            # ---------- 4b. track the experiment in MLflow ----------
+            self.track_experiment(best_model_name, best_model, model_report, train_metric, test_metric)
 
             # ---------- 5. quality checks ----------
             if test_metric.f1_score < self.model_trainer_config.expected_score:

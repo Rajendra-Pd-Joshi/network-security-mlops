@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.env
+logs
+artifacts
+final_model
+prediction_output
+mlruns
+mlflow.db

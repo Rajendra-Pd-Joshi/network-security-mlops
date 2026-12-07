@@ -10,13 +10,18 @@ requires-python = ">=3.12"
 dependencies = [
     "certifi>=2026.11.20",
     "dill>=0.4.1",
+    "fastapi>=0.165.2",
     "imbalanced-learn>=0.14.2",
+    "jinja2>=3.1.6",
+    "mlflow>=3.18.0",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
     "pymongo>=4.20.2",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
     "pyyaml>=6.0.4",
     "scikit-learn>=1.9.1",
+    "uvicorn>=0.55.0",
 ]
 
 [project.scripts]

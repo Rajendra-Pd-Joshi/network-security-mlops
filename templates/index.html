@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Network Security</title>
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --card: #ffffff;
+            --text: #1f2430;
+            --muted: #5d6675;
+            --border: #dfe3ea;
+            --accent: #2f5bea;
+            --ok-bg: #e7f6ec;
+            --ok-text: #14532d;
+            --err-bg: #fdeaea;
+            --err-text: #7f1d1d;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #14171c;
+                --card: #1d2128;
+                --text: #e8eaf0;
+                --muted: #9aa3b2;
+                --border: #2d333d;
+                --accent: #6b8cff;
+                --ok-bg: #12301f;
+                --ok-text: #b7ebc9;
+                --err-bg: #3a1717;
+                --err-text: #f5bcbc;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 16px;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+        }
+
+        .sub {
+            margin: 0 0 24px;
+            color: var(--muted);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .card p {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        button {
+            background: var(--accent);
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 9px 16px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        input[type=file] {
+            margin-right: 10px;
+            max-width: 100%;
+        }
+
+        .msg {
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .ok {
+            background: var(--ok-bg);
+            color: var(--ok-text);
+        }
+
+        .err {
+            background: var(--err-bg);
+            color: var(--err-text);
+            word-break: break-word;
+        }
+
+        .scroll {
+            overflow-x: auto;
+        }
+
+        .table {
+            border-collapse: collapse;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .table th,
+        .table td {
+            border-bottom: 1px solid var(--border);
+            padding: 6px 10px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .table th {
+            text-align: right;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Network Security</h1>
+        <p class="sub">Phishing website detection</p>
+
+        {% if message %}<div class="msg ok">{{ message }}</div>{% endif %}
+        {% if error %}<div class="msg err">{{ error }}</div>{% endif %}
+
+        <section class="card">
+            <h2>1. Train the model</h2>
+            <p>Runs the full pipeline: ingestion, validation, transformation and model training. This takes a few
+                minutes, so keep the page open.</p>
+            <form action="/train" method="post" onsubmit="startBusy(this, 'Training... please wait')">
+                <button type="submit">Train model</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>2. Predict from a CSV</h2>
+            <p>Upload a CSV with the same feature columns as the training data. A Result column is ignored if present.
+            </p>
+            <form action="/predict" method="post" enctype="multipart/form-data"
+                onsubmit="startBusy(this, 'Predicting...')">
+                <input type="file" name="file" accept=".csv" required>
+                <button type="submit">Predict</button>
+            </form>
+        </section>
+
+        {% if table %}
+        <section class="card">
+            <h2>Results</h2>
+            <div class="scroll">{{ table | safe }}</div>
+        </section>
+        {% endif %}
+    </main>
+
+    <script>
+        function startBusy(form, text) {
+            var button = form.querySelector("button");
+            button.disabled = true;
+            button.textContent = text;
+        }
+    </script>
+</body>
+
+</html>

@@ -6,3 +6,9 @@ certifi
 scikit-learn
 pyyaml
 imbalanced-learn
+mlflow
+fastapi
+certifi
+uvicorn
+python-multipart 
+jinja2
